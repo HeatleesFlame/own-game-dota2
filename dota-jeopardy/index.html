@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Своя игра — Dota 2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="title">СВОЯ ИГРА <span class="accent">DOTA 2</span></h1>
+    <div class="topbar-actions">
+      <span id="packageName" class="package-name"></span>
+      <button id="addTeamBtn" class="btn btn-ghost">+ Команда</button>
+      <button id="resetBtn" class="btn btn-danger">Сброс</button>
+    </div>
+  </header>
+
+  <!-- Переключатель раундов -->
+  <nav id="rounds" class="rounds" aria-label="Раунды"></nav>
+
+  <!-- Статус загрузки пакета -->
+  <div id="loadStatus" class="load-status">Загрузка пакета…</div>
+
+  <main class="layout">
+    <!-- Игровое поле -->
+    <section class="board-wrap">
+      <div id="board" class="board" aria-label="Игровое поле"></div>
+    </section>
+
+    <!-- Панель команд -->
+    <aside class="scoreboard">
+      <h2>Счёт</h2>
+      <div id="teams" class="teams"></div>
+    </aside>
+  </main>
+
+  <!-- Модальное окно вопроса -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="modalCategory" class="modal-cat"></span>
+        <span id="modalValue" class="modal-value"></span>
+      </div>
+
+      <div class="modal-body">
+        <div id="modalBadge" class="modal-badge hidden"></div>
+        <div id="modalQuestion" class="modal-question"></div>
+        <div id="modalAnswer" class="modal-answer hidden"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="showAnswerBtn" class="btn btn-primary">Показать ответ</button>
+
+        <div id="awardArea" class="award-area hidden">
+          <p class="award-label">Начислить очки команде:</p>
+          <div id="awardButtons" class="award-buttons"></div>
+          <button id="noOneBtn" class="btn btn-ghost">Никто не ответил</button>
+        </div>
+
+        <button id="closeModalBtn" class="btn btn-close">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="sigame.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
